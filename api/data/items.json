@@ -3,5 +3,6 @@
   { "id": "SRV-002", "nombre": "Registro de eventos", "equipo": "Backend", "estado": "activo" },
   { "id": "SRV-003", "nombre": "Panel de métricas", "equipo": "Frontend", "estado": "en revisión" },
   { "id": "SRV-004", "nombre": "Cola de notificaciones", "equipo": "Backend", "estado": "activo" },
-  { "id": "SRV-005", "nombre": "Exportador de informes", "equipo": "Datos", "estado": "retirado" }
+  { "id": "SRV-005", "nombre": "Exportador de informes", "equipo": "Datos", "estado": "retirado" },
+  { "id": "SRV-006", "nombre": "Servicio del alumno", "equipo": "Curso Azure", "estado": "activo" }
 ]
