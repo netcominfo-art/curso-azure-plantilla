@@ -1,2 +1,4 @@
 curso.env
 node_modules/
+.env
+.curso-sumas
