@@ -1,0 +1,22 @@
+# Ingress: tu ruta /alumnoNN dentro de la entrada HTTPS compartida del curso.
+# Lo rellena ./scripts/preparar-k8s.sh (dirección del curso y número de alumno).
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: api
+  annotations:
+    nginx.ingress.kubernetes.io/use-regex: "true"
+    nginx.ingress.kubernetes.io/rewrite-target: /$2   # /alumnoNN/api/info llega a la API como /api/info
+spec:
+  ingressClassName: nginx-curso        # el controlador compartido que preparó el formador
+  rules:
+  - host: FQDN_CURSO                   # la dirección del curso (variable FQDN de curso.env)
+    http:
+      paths:
+      - path: /alumnoNN(/|$)(.*)       # tu ruta
+        pathType: ImplementationSpecific
+        backend:
+          service:
+            name: api                  # tu Service
+            port:
+              number: 80

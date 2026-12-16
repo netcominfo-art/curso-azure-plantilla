@@ -1,0 +1,10 @@
+# ConfigMap: la configuración de la API, fuera de la imagen y guardada en el clúster.
+# Lo rellena ./scripts/preparar-k8s.sh (URL de tu Static Web App y tu número). El Deployment lo carga con envFrom.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: api-config
+data:
+  CORS_ORIGIN: "SWA_URL_CURSO"           # el único origen web autorizado a llamar a la API: tu Static Web App
+  MENSAJE: "Hola desde AKS (alumnoNN)"   # texto que devuelve /api/info
+  DATA_FILE: "/app/data/items.json"      # archivo de datos dentro de la imagen

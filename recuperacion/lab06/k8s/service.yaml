@@ -1,0 +1,13 @@
+# Service: una dirección estable delante de los pods con la label app: api.
+# Tipo ClusterIP: solo alcanzable dentro del clúster (sin IP pública).
+apiVersion: v1
+kind: Service
+metadata:
+  name: api
+spec:
+  type: ClusterIP
+  selector:
+    app: api                           # envía el tráfico a los pods con esta label
+  ports:
+  - port: 80                           # puerto del Service
+    targetPort: 3000                   # puerto del contenedor (containerPort)

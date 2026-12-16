@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Trae a tu Codespace las guías y los archivos nuevos del curso desde la plantilla pública.
-# Actualiza: labs/, recuperacion/, scripts/ y k8s/ (si existen en la plantilla) y el valor de FQDN.
+# Actualiza: labs/, recuperacion/, scripts/, k8s/ y sql/ (si existen en la plantilla) y el valor de FQDN.
 # NO toca: curso.env (salvo la línea FQDN), api/, front/, los archivos que hayas creado tú ni tu historial de Git.
 # Si cambiaste un archivo que el curso actualiza, guarda tu versión como <nombre>.mio-<fecha>.<ext>.
 # Uso: ./scripts/actualizar-curso.sh
@@ -10,7 +10,7 @@ cd "$(dirname "$0")/.."
 PLANTILLA="${PLANTILLA:-cholung/curso-azure-plantilla}"
 RAMA="${RAMA:-main}"
 URL="${URL_PLANTILLA:-https://codeload.github.com/$PLANTILLA/tar.gz/refs/heads/$RAMA}"
-CARPETAS="labs recuperacion scripts k8s"
+CARPETAS="labs recuperacion scripts k8s sql"
 
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT

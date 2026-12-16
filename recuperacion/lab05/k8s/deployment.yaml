@@ -1,0 +1,42 @@
+# Deployment de la API: «quiero N copias de este contenedor en marcha, siempre».
+# Lo rellena ./scripts/preparar-k8s.sh (registro y número de alumno). Tú solo cambias replicas e image.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+  labels:
+    app: api
+spec:
+  replicas: 1                          # cuántas copias (pods) quieres en marcha
+  selector:
+    matchLabels:
+      app: api                         # el Deployment se ocupa de los pods con esta label
+  template:                            # plantilla de cada pod
+    metadata:
+      labels:
+        app: api                       # label de cada pod (el Service la usa para encontrarlos)
+    spec:
+      containers:
+      - name: api
+        image: ACR_LOGIN/alumnoNN/api:v1   # tu imagen del laboratorio 3: registro/repositorio:etiqueta
+        ports:
+        - containerPort: 3000          # puerto en el que escucha la API dentro del contenedor
+        readinessProbe:                # el pod solo recibe tráfico cuando /api/health responde
+          httpGet:
+            path: /api/health
+            port: 3000
+          initialDelaySeconds: 2
+          periodSeconds: 5
+        resources:
+          requests:                    # lo que se reserva para colocar el pod en un nodo
+            cpu: 10m
+            memory: 64Mi
+          limits:
+            memory: 128Mi              # techo de memoria: si lo supera, el contenedor se reinicia
+        envFrom:                       # configuración de la tarde 4; si aún no existe, se ignora
+        - configMapRef:
+            name: api-config
+            optional: true
+        - secretRef:
+            name: api-secretos
+            optional: true
